@@ -66,6 +66,18 @@ return {
                     bg = c.aurora.purple,
                     bold = true,
                 }
+
+                -- blink.cmp
+                hl.BlinkCmpMenu = { link = "NormalFloat" }
+                hl.BlinkCmpMenuBorder = { link = "FloatBorder" }
+                hl.BlinkCmpDocBorder = { link = "FloatBorder" }
+                hl.BlinkCmpDocSeparator = { link = "FloatBorder" }
+                hl.BlinkCmpSignatureHelpBorder = { link = "FloatBorder" }
+                hl.BlinkCmpLabel = { fg = c.snow_storm.origin }
+                hl.BlinkCmpLabelMatch = { fg = c.frost.ice, bold = true }
+                hl.BlinkCmpLabelDetail = { fg = c.snow_storm.origin }
+                hl.BlinkCmpLabelDescription = { fg = c.snow_storm.origin }
+                hl.BlinkCmpSource = { fg = c.polar_night.light }
             end,
         })
 

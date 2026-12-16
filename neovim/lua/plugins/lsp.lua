@@ -61,15 +61,8 @@ return {
             end,
         })
 
-        -- Configure shared LSP defaults
-        local ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
-        if ok then
-            vim.lsp.config("*", {
-                capabilities = cmp_lsp.default_capabilities(),
-            })
-        end
-
-        -- Enable language servers (definitions provided by nvim-lspconfig)
+        -- Enable language servers (definitions provided by nvim-lspconfig;
+        -- blink.cmp registers capabilities globally via vim.lsp.config("*"))
         vim.lsp.enable({
             "ocamllsp",
             "pyright",
