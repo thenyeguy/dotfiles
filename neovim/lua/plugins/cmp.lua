@@ -97,7 +97,7 @@ return {
         cmp.setup.cmdline("?", search_opts)
 
         -- Hide completion by default in text files.
-        cmp.setup.filetype({ "gitcommit", "markdown", "text" }, {
+        cmp.setup.filetype({ "gitcommit", "markdown", "text", "jjdescription" }, {
             completion = { autocomplete = false },
         })
 

@@ -35,12 +35,12 @@ vim.o.smartcase = true
 
 -- Spellcheck
 vim.api.nvim_create_autocmd({ "Filetype" }, {
-    pattern = { "gitcommit", "hgcommit", "markdown" },
+    pattern = { "gitcommit", "hgcommit", "markdown", "jjdescription" },
     command = "setlocal spell",
 })
 
 -- Line-wrapping
 vim.api.nvim_create_autocmd({ "Filetype" }, {
-    pattern = { "hgcommit", "markdown", "text" },
+    pattern = { "hgcommit", "markdown", "text", "jjdescription" },
     command = "setlocal textwidth=80",
 })
