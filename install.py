@@ -76,6 +76,11 @@ def clean(symlink_dirs):
             print("Removing: ~/.fzf")
             shutil.rmtree(fzf_dir)
 
+        old_lazy_dir = expand("~/.local/share/nvim/site/pack/lazy")
+        if os.path.exists(old_lazy_dir):
+            print("Removing:", old_lazy_dir)
+            shutil.rmtree(old_lazy_dir)
+
 
 def backup(path):
     """If the path exists, backs it up."""
@@ -138,27 +143,10 @@ def init_fzf():
         call(install_script, "--bin")
 
 
-def init_neovim():
-    """Initialzes neovim."""
-    with LogSection("Initializing neovim..."):
-        lazy_dir = expand("~/.local/share/nvim/site/pack/lazy/start/lazy.nvim")
-        if not os.path.exists(lazy_dir):
-            print("Installing lazy.nvim...")
-            call(
-                "git",
-                "clone",
-                "--filter=blob:none",
-                "https://github.com/folke/lazy.nvim.git",
-                "--branch=stable",
-                lazy_dir,
-            )
-
-
 def main(args):
     clean(["~", "~/.config"])
     init_submodules()
     init_fzf()
-    init_neovim()
     link(
         {
             "bashrc": "~/.bashrc",
