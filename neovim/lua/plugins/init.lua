@@ -7,12 +7,6 @@ return {
     { "rhysd/conflict-marker.vim" },
 
     {
-        "nvim-tree/nvim-web-devicons",
-        opts = {
-            color_icons = false,
-        },
-    },
-    {
         "levouh/tint.nvim",
         opts = {
             tint = -40,

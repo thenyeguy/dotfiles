@@ -1,5 +1,5 @@
 return {
-    "echasnovski/mini.nvim",
+    "nvim-mini/mini.nvim",
     config = function()
         local extra = require("mini.extra")
         extra.setup({})
@@ -16,23 +16,25 @@ return {
             },
         })
 
-        require("mini.comment").setup({})
-
         local hipatterns = require("mini.hipatterns")
         hipatterns.setup({
             highlighters = {
                 todo = {
                     pattern = "%f[%w]()TODO()%f[%W]",
-                    group = "@comment.todo"
+                    group = "@comment.todo",
                 },
                 note = {
                     pattern = "%f[%w]()NOTE()%f[%W]",
-                    group = "@comment.note"
+                    group = "@comment.note",
                 },
                 -- Highlight hex color strings (`#rrggbb`) using that color
                 hex_color = hipatterns.gen_highlighter.hex_color(),
             },
         })
+
+        local icons = require("mini.icons")
+        icons.setup({})
+        icons.mock_nvim_web_devicons()
 
         local indentscope = require("mini.indentscope")
         indentscope.setup({
@@ -71,7 +73,5 @@ return {
                 update_n_lines = "",
             },
         })
-
-        require("mini.visits").setup({})
     end,
 }
