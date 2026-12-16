@@ -3,6 +3,7 @@ vim.o.cursorline = true
 vim.o.number = true
 vim.o.showmode = false
 vim.o.signcolumn = "number"
+vim.o.winborder = "rounded"
 
 -- Editor behavior
 vim.o.mouse = "a"

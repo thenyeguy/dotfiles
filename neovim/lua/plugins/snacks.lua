@@ -1,11 +1,17 @@
 return {
     "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
     opts = {
         explorer = {
             enabled = true,
         },
+        input = {
+            enabled = true,
+        },
         picker = {
             enabled = true,
+            ui_select = true,
             formatters = {
                 file = {
                     truncate = "left",
