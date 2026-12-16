@@ -8,10 +8,11 @@ vim.api.nvim_create_autocmd("WinLeave", { command = "setlocal nocursorline" })
 vim.api.nvim_create_autocmd("WinEnter", { command = "setlocal cursorline" })
 
 -- Intelligently calculate split direction
-vim.keymap.set("", "<leader>s", function()
-    if vim.api.nvim_win_get_width(0) > 150 then
-        vim.cmd("vsplit")
-    else
-        vim.cmd("split")
-    end
-end, { desc = "Split window" })
+local function split_window(opposite)
+    local is_wide = vim.api.nvim_win_get_width(0) > 150
+    local split_cmd = (is_wide ~= opposite) and "vsplit" or "split"
+    vim.cmd(split_cmd)
+end
+
+vim.keymap.set("", "<leader>s", function() split_window(false) end, { desc = "Smart split window" })
+vim.keymap.set("", "<leader>S", function() split_window(true) end, { desc = "Smart split window (opposite)" })
