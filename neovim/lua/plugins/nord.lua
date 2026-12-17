@@ -54,17 +54,17 @@ return {
                 hl.SnacksPickerMatch = { fg = c.aurora.yellow }
 
                 -- leap.nvim
-                hl.LeapMatch =
-                    { fg = c.aurora.yellow, bold = true, underline = true }
-                hl.LeapLabelPrimary = {
+                hl.LeapMatch = {
+                    fg = c.aurora.yellow,
+                    bold = true,
+                    underline = true,
+                    nocombine = true,
+                }
+                hl.LeapLabel = {
                     fg = c.polar_night.origin,
                     bg = c.aurora.yellow,
                     bold = true,
-                }
-                hl.LeapLabelSecondary = {
-                    fg = c.polar_night.origin,
-                    bg = c.aurora.purple,
-                    bold = true,
+                    nocombine = true,
                 }
 
                 -- blink.cmp
