@@ -1,4 +1,4 @@
 ;; extends
 
-((identifier) @field
-  (#lua-match? @field "^.*_$"))
+((identifier) @variable.member
+  (#lua-match? @variable.member "_$"))

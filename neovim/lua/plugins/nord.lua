@@ -28,10 +28,10 @@ return {
                 hl["@comment.todo"] = { fg = c.aurora.yellow, bold = true }
                 hl["@constant"] = { fg = c.aurora.purple }
                 hl["@function.call"] = { link = "@function" }
-                hl["@method"] = { link = "@function" }
-                hl["@method.call"] = { link = "@function" }
-                hl["@namespace"] = { fg = c.frost.arctic_water }
-                hl["@parameter"] = {}
+                hl["@function.method"] = { link = "@function" }
+                hl["@function.method.call"] = { link = "@function" }
+                hl["@module"] = { fg = c.frost.arctic_water }
+                hl["@variable.parameter"] = {}
                 hl["@punctuation.bracket"] = { fg = c.frost.arctic_water }
                 hl["@punctuation.delimiter"] = { fg = c.frost.arctic_water }
                 hl["@string"] = { fg = c.aurora.green, italic = true }
