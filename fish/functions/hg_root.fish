@@ -9,7 +9,7 @@ function hg_root -d "Finds the root of the current mercurial repository"
             break
         end
         # Go up one directory
-        set -l dir (string replace -r '[^/]*/?$' '' $dir)
+        set dir (path dirname $dir)
     end
 
     if test -z "$root"

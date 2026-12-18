@@ -7,6 +7,6 @@ function edit
     else if test "$TERM_PROGRAM" = "WezTerm"
         wezterm cli split-pane --left -- $EDITOR $argv
     else
-        eval $EDITOR $argv
+        $EDITOR $argv
     end
 end
