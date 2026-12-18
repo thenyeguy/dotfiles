@@ -10,4 +10,4 @@ complete -c tig -n '__complete_needs_subcmd' -a stash \
 complete -c tig -n '__complete_needs_subcmd' -a status \
     -d 'Start up in status view.'
 
-complete -c tig -a (git branch | xargs | sed 's/\* //') -d 'Branch'
+complete -c tig -a '(git for-each-ref --format="%(refname:short)" refs/heads 2>/dev/null)' -d 'Branch'

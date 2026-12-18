@@ -8,5 +8,11 @@ function fish_user_key_bindings
     bind \cg fzf-git-commit
     bind -M insert \cg fzf-git-commit
 
-    set -g FZF_CTRL_T_COMMAND "list_all_files"
+    if not set -q FZF_CTRL_T_COMMAND
+        if type -q fd
+            set -g FZF_CTRL_T_COMMAND 'fd --type f --strip-cwd-prefix --hidden --follow --exclude .git . "$dir"'
+        else if type -q rg
+            set -g FZF_CTRL_T_COMMAND 'rg --files --hidden --glob "!.git" -- "$dir" | sed "s@^\./@@"'
+        end
+    end
 end
