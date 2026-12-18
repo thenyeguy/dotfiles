@@ -1,5 +1,5 @@
 local wezterm = require("wezterm")
-local config = {}
+local config = wezterm.config_builder()
 
 --
 -- Terminal behavior
@@ -15,7 +15,7 @@ config.colors = {
         inactive_tab = { fg_color = "#91949c", bg_color = "#3b4252" },
         inactive_tab_hover = { fg_color = "#c7cdd9", bg_color = "#444c5e" },
         inactive_tab_edge = "#91949c",
-        new_tab = { fg_color = "91949c", bg_color = "#3b4252" },
+        new_tab = { fg_color = "#91949c", bg_color = "#3b4252" },
         new_tab_hover = { fg_color = "#c7cdd9", bg_color = "#444c5e" },
     },
 }
