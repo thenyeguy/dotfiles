@@ -42,6 +42,13 @@ if status is-interactive
         end
     end
 
+    # Syntax highlighting colors
+    set -g fish_color_command white --bold
+    set -g fish_color_comment brblack --dim
+    set -g fish_color_error brred
+    set -g fish_color_param blue
+    set -g fish_color_quote green
+
     source ~/.dotfiles/fzf/shell/key-bindings.fish
 end
 
