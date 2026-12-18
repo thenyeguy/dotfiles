@@ -22,6 +22,7 @@ return {
     },
     {
         "aserowy/tmux.nvim",
+        cond = function() return vim.env.TMUX ~= nil end,
         opts = {
             -- Only use copy_sync for the clipboard registers
             copy_sync = {
