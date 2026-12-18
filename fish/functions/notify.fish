@@ -1,11 +1,13 @@
 function notify -a title -a message \
-        -d "A platform independ function for generating desktop notifications"
-    if silent type osascript
-        osascript -e "display notification \"$message\" with title \"$title\""
-    else if silent type notify-send
+        -d "A platform-independent function for generating desktop notifications"
+    if type -q osascript
+        osascript -e 'on run argv' \
+            -e 'display notification (item 2 of argv) with title (item 1 of argv)' \
+            -e 'end run' -- "$title" "$message"
+    else if type -q notify-send
         notify-send --icon terminal "$title" "$message"
     else
-        echo "No supported notification function found." 2>&1
+        echo "No supported notification function found." >&2
         return 1
     end
 end
