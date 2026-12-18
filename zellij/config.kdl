@@ -8,6 +8,7 @@ env {
     TERM "tmux-256color"
 }
 
+pane_frame_style "full"
 ui {
     pane_frames {
         hide_session_name true
