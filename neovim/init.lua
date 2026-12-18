@@ -1,4 +1,4 @@
--- Load config modul
+-- Load config modules
 require("keymap")
 require("options")
 require("windowing")

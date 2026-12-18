@@ -50,12 +50,7 @@ return {
             local modes = { "n", "x", "o" }
 
             -- Default leap movements
-            vim.keymap.set(
-                modes,
-                "s",
-                "<Plug>(leap)",
-                { desc = "Leap" }
-            )
+            vim.keymap.set(modes, "s", "<Plug>(leap)", { desc = "Leap" })
             vim.keymap.set(
                 modes,
                 "S",
