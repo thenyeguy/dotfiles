@@ -2,8 +2,8 @@
 vim.api.nvim_create_autocmd("VimResized", { command = "wincmd =" })
 
 -- Hide cursorline when windows lose focus
-vim.api.nvim_create_autocmd("FocusLost", { command = "set nocursorline" })
-vim.api.nvim_create_autocmd("FocusGained", { command = "set cursorline" })
+vim.api.nvim_create_autocmd("FocusLost", { command = "setlocal nocursorline" })
+vim.api.nvim_create_autocmd("FocusGained", { command = "setlocal cursorline" })
 vim.api.nvim_create_autocmd("WinLeave", { command = "setlocal nocursorline" })
 vim.api.nvim_create_autocmd("WinEnter", { command = "setlocal cursorline" })
 
@@ -14,5 +14,15 @@ local function split_window(opposite)
     vim.cmd(split_cmd)
 end
 
-vim.keymap.set("", "<leader>s", function() split_window(false) end, { desc = "Smart split window" })
-vim.keymap.set("", "<leader>S", function() split_window(true) end, { desc = "Smart split window (opposite)" })
+vim.keymap.set(
+    "n",
+    "<leader>s",
+    function() split_window(false) end,
+    { desc = "Smart split window" }
+)
+vim.keymap.set(
+    "n",
+    "<leader>S",
+    function() split_window(true) end,
+    { desc = "Smart split window (opposite)" }
+)
