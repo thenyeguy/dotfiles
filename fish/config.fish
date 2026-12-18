@@ -49,7 +49,23 @@ if status is-interactive
     set -g fish_color_param blue
     set -g fish_color_quote green
 
+    # Key bindings
+    set -g fish_key_bindings fish_vi_key_bindings
+    bind \cf accept-autosuggestion
+    bind -M insert \cf accept-autosuggestion
+    bind \cg fzf-git-commit
+    bind -M insert \cg fzf-git-commit
+
+    # FZF key bindings
     source ~/.dotfiles/fzf/shell/key-bindings.fish
+    fzf_key_bindings
+    if not set -q FZF_CTRL_T_COMMAND
+        if type -q fd
+            set -g FZF_CTRL_T_COMMAND 'fd --type f --strip-cwd-prefix --hidden --follow --exclude .git . "$dir"'
+        else if type -q rg
+            set -g FZF_CTRL_T_COMMAND 'rg --files --hidden --glob "!.git" -- "$dir" | sed "s@^\./@@"'
+        end
+    end
 end
 
 
