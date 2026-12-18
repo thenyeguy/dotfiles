@@ -86,18 +86,18 @@ function __prompt_git
         return 1
     end
 
-    set repo (basename (git rev-parse --show-toplevel))
-    set subtree (git rev-parse --show-prefix | string trim --right -c/)
+    set -l repo (basename (git rev-parse --show-toplevel))
+    set -l subtree (git rev-parse --show-prefix | string trim --right -c/)
 
-    set branch (git symbolic-ref HEAD --short --quiet; set os $status)
-    if test $os -ne 0
+    set -l branch (git symbolic-ref HEAD --short --quiet)
+    if test $status -ne 0
         # Handle detached HEADs
         set branch \((git describe --contains --all HEAD 2>/dev/null; \
                       or git rev-parse --short HEAD)\)
     end
 
-    set symbols ""
-    set git_status (git status --short --ignore-submodules=dirty)
+    set -l symbols ""
+    set -l git_status (git status --short --ignore-submodules=dirty)
     if string match -qr "^[A-Z]" $git_status
         if string match -qr "^.[A-Z]" $git_status
             set symbols "$symbols$__prompt_git_semistaged"
@@ -108,6 +108,7 @@ function __prompt_git
     string match -qr "^\?\?" $git_status;
         and set symbols "$symbols$__prompt_git_untracked"
 
+    set -l color
     if test -n "$git_status"
         set color yellow
     else
@@ -121,13 +122,13 @@ end
 function __prompt_shell_status -a last_status
     test "$last_status" -ne 0;
         and __prompt_colored red " $__prompt_bad_exit_symbol"
-    test (jobs -l);
+    jobs -q;
         and __prompt_colored yellow " $__prompt_active_jobs_symbol"
 end
 
 ### Draw the actual prompt.
 function fish_prompt
-    set last_status $status
+    set -l last_status $status
 
     __prompt_new_line
     __prompt_segment blue black (date "+%l:%M%p" | string trim)
@@ -149,21 +150,6 @@ function fish_prompt
             set_color yellow;    printf " › "
         case "*"
             set_color brmagenta; printf " › "
-    end
-    set_color reset
-end
-
-function fish_right_prompt
-    switch $fish_bind_mode
-        case insert
-        case default
-            set_color brblack;   printf " ‹ normal"
-        case replace replace_one
-            set_color brred;     printf " ‹ replace"
-        case visual
-            set_color yellow;    printf " ‹ visual"
-        case "*"
-            set_color brmagenta; printf " ‹ %s" "$fish_bind_mode"
     end
     set_color reset
 end
