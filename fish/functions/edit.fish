@@ -1,7 +1,11 @@
 function edit
     if test -n "$ZELLIJ"
-        zellij run --close-on-exit -- $EDITOR $argv
-        zellij action move-pane-backwards
+        set -l pane_id (zellij run --close-on-exit -- $EDITOR $argv)
+        if test -n "$pane_id"
+            zellij action move-pane-backwards --pane-id "$pane_id"
+        else
+            zellij action move-pane-backwards
+        end
     else if test -n "$TMUX"
         ~/.dotfiles/tmux/layout.py split -b -- $EDITOR $argv
     else if test "$TERM_PROGRAM" = "WezTerm"
