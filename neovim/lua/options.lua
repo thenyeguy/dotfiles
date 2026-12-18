@@ -28,6 +28,9 @@ vim.o.showbreak = "»-"
 -- List formatting
 vim.o.formatoptions = vim.o.formatoptions .. "n"
 vim.o.formatlistpat = [[^\s*\([\[{(]\?[a-zA-Z0-9][0-9]*[)}\]:.]\|\([-*]\)\)\s*]]
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function() vim.opt_local.formatoptions:append("n") end,
+})
 
 -- Search/replace settings.
 vim.o.gdefault = true
@@ -35,13 +38,13 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 
 -- Spellcheck
-vim.api.nvim_create_autocmd({ "Filetype" }, {
+vim.api.nvim_create_autocmd("FileType", {
     pattern = { "gitcommit", "hgcommit", "markdown", "jjdescription" },
     command = "setlocal spell",
 })
 
 -- Line-wrapping
-vim.api.nvim_create_autocmd({ "Filetype" }, {
+vim.api.nvim_create_autocmd("FileType", {
     pattern = { "hgcommit", "markdown", "text", "jjdescription" },
     command = "setlocal textwidth=80",
 })

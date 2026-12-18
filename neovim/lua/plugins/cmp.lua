@@ -23,6 +23,7 @@ return {
                 auto_show = function()
                     return not vim.tbl_contains({
                         "gitcommit",
+                        "hgcommit",
                         "markdown",
                         "text",
                         "jjdescription",
