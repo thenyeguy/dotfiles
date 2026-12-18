@@ -4,16 +4,13 @@
 
 set -x EDITOR "nvim"
 
-set -x FZF_TMUX 1
-set -x FZF_TMUX_OPTS "-p"
-
 # Update path
 fish_add_path --path --move /opt/homebrew/bin ~/.cargo/bin
 fish_add_path --path --move ~/.dotfiles/bin ~/.dotfiles/git ~/.dotfiles/fzf/bin
 fish_add_path --path --move ~/.local/bin
 
-# FZF colors
-set -x FZF_DEFAULT_OPTS "--color=bg+:#3B4252,bg:#2E3440,spinner:#81A1C1,hl:#81A1C1,fg:#D8DEE9,header:#616E88,info:#5E81AC,pointer:#EBCB8B,marker:#81A1C1,fg+:#D8DEE9,prompt:#81A1C1,hl+:#81A1C1"
+# FZF colors and popup
+set -x FZF_DEFAULT_OPTS "--popup --color=bg+:#3B4252,bg:#2E3440,spinner:#81A1C1,hl:#81A1C1,fg:#D8DEE9,header:#616E88,info:#5E81AC,pointer:#EBCB8B,marker:#81A1C1,fg+:#D8DEE9,prompt:#81A1C1,hl+:#81A1C1"
 
 if status is-interactive
     # Fix typos
@@ -56,14 +53,13 @@ if status is-interactive
     bind \cg fzf-git-commit
     bind -M insert \cg fzf-git-commit
 
-    # FZF key bindings
-    source ~/.dotfiles/fzf/shell/key-bindings.fish
-    fzf_key_bindings
+    # FZF key bindings and completions
+    fzf --fish | source
     if not set -q FZF_CTRL_T_COMMAND
         if type -q fd
-            set -g FZF_CTRL_T_COMMAND 'fd --type f --strip-cwd-prefix --hidden --follow --exclude .git . "$dir"'
+            set -g FZF_CTRL_T_COMMAND 'fd --type f --strip-cwd-prefix --hidden --follow --exclude .git . (string unescape -- $dir)'
         else if type -q rg
-            set -g FZF_CTRL_T_COMMAND 'rg --files --hidden --glob "!.git" -- "$dir" | sed "s@^\./@@"'
+            set -g FZF_CTRL_T_COMMAND 'rg --files --hidden --glob "!.git" -- (string unescape -- $dir) | sed "s@^\./@@"'
         end
     end
 end
